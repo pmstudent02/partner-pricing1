@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "id": "7d042f34-a0e9-4178-9854-00c5bc678ffe"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/partner-pricing_56283179-8bbf79e7-817c-4d28-beb2-127e20ce146c.postman_collection.json"
+    ],
+    "environments": [
+      "../postman/environments/Meridian - partner-pricing_56283179-bb4872ac-c1f9-4351-b9f9-0ed7041c1512.postman_environment.json"
+    ],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}
