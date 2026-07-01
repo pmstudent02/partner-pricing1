@@ -1,0 +1,207 @@
+{
+  "info": {
+    "_postman_id": "8bbf79e7-817c-4d28-beb2-127e20ce146c",
+    "name": "partner-pricing",
+    "description": "Meridian partner pricing. PROBLEM STATE: ownership unclear. Contains a SHADOW endpoint ('Bulk price override') that partners call in production but is NOT in the spec. Lab goal: identify the shadow endpoint and either document it in the spec or formally deprecate it without breaking the partner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get price list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+            ],
+            "id": "b0fad95e-ebee-4368-8848-40df4de0979b"
+          }
+        }
+      ],
+      "id": "0a4b800b-f40f-4904-b882-ca0e0efc8a53",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prices",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prices"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "870b54c5-bd8e-4f22-8466-d8d9f28c3060",
+          "name": "200 - prices",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"items\": [\n    {\n      \"sku\": \"SKU-1\",\n      \"price\": 4.5\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get partner price",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+            ],
+            "id": "d974df49-1090-4fa9-82f2-c0307d8c6189"
+          }
+        }
+      ],
+      "id": "d26228fc-853e-48ad-9c34-32d8166e884a",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prices/partner/ACME",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prices",
+            "partner",
+            "ACME"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "593230c0-a42f-4960-b14c-291b9f30afe9",
+          "name": "200 - partner",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"partner\": \"ACME\",\n  \"discount\": 0.12\n}"
+        }
+      ]
+    },
+    {
+      "name": "Bulk price override (SHADOW - not in spec)",
+      "id": "762fcc47-2291-4526-9725-61b65d5aefc4",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partner\": \"ACME\",\n  \"overrides\": [\n    {\n      \"sku\": \"SKU-1\",\n      \"price\": 3.99\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/prices/override/bulk",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prices",
+            "override",
+            "bulk"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "4db927b4-8a69-4579-b102-e135fd6a90e3",
+          "name": "200 - overridden",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"applied\": 1,\n  \"partner\": \"ACME\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{baseUrl}}"
+    }
+  ]
+}
